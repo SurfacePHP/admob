@@ -12,20 +12,20 @@ Run in your SurfacePHP project:
 composer require surfacephp/admob
 ```
 
-**Builder requirement:** SurfacePHP 0.4.1 provides the PHP API, but its stock
-mobile builder does not bundle Google SDKs. Use the tested SurfacePHP source
-revision below until your SDK includes AdMob support. Surface Go cannot load
-this plugin.
+The plugin declares its Maven dependencies, static XCFrameworks and app
+settings in `composer.json`. The mobile builder reads them automatically.
+SurfacePHP 0.4.1 ships the PHP API but predates native dependency discovery.
+With that release, use this source builder. Surface Go cannot load this plugin.
 
 ```bash
 export SURFACE_SOURCE_ROOT="$HOME/surface-admob-builder"
 git clone https://github.com/SurfacePHP/surface.git "$SURFACE_SOURCE_ROOT"
-git -C "$SURFACE_SOURCE_ROOT" checkout cfb5c906f28afc892fb52e86a5065ca3ebd005f3
+git -C "$SURFACE_SOURCE_ROOT" checkout 9c2695659ae323d52fa704114f91596a7b000a27
 ```
 
 ## Android
 
-Follow the [Android source build prerequisites](https://github.com/SurfacePHP/surface/blob/cfb5c906f28afc892fb52e86a5065ca3ebd005f3/platform/android/README.md)
+Follow the [Android source build prerequisites](https://github.com/SurfacePHP/surface/blob/9c2695659ae323d52fa704114f91596a7b000a27/platform/android/README.md)
 in that checkout. Use JDK 17 or 21 and Gradle 8.14.5 on PATH (or set `GRADLE`
 to the executable). The first build downloads Google Mobile Ads from Google Maven.
 From your app directory, build a demo using Google's test app ID:
@@ -38,7 +38,7 @@ SURFACE_ANDROID_FORCE_SOURCE=1 surface build . ../ads.apk --platform android
 
 ## iOS
 
-On an Apple silicon Mac with Xcode, prepare the [iOS toolchain and embedded PHP](https://github.com/SurfacePHP/surface/tree/cfb5c906f28afc892fb52e86a5065ca3ebd005f3/platform/apple)
+On an Apple silicon Mac with Xcode, prepare the [iOS toolchain and embedded PHP](https://github.com/SurfacePHP/surface/tree/9c2695659ae323d52fa704114f91596a7b000a27/platform/apple)
 for `aarch64-apple-ios-sim`. From your app directory:
 
 ```bash
