@@ -14,37 +14,32 @@ composer require surfacephp/admob
 
 The plugin declares its Maven dependencies, static XCFrameworks and app
 settings in `composer.json`. The mobile builder reads them automatically.
-SurfacePHP 0.4.1 ships the PHP API but predates native dependency discovery.
-With that release, use this source builder. Surface Go cannot load this plugin.
-
-```bash
-export SURFACE_SOURCE_ROOT="$HOME/surface-admob-builder"
-git clone https://github.com/SurfacePHP/surface.git "$SURFACE_SOURCE_ROOT"
-git -C "$SURFACE_SOURCE_ROOT" checkout 9c2695659ae323d52fa704114f91596a7b000a27
-```
+Use SurfacePHP 0.5.0 or newer (`surface update`). Surface Go cannot load
+this plugin. For SurfacePHP 0.4.1 see the [manual build instructions](https://github.com/SurfacePHP/admob/blob/v0.2.0/README.md).
 
 ## Android
 
-Follow the [Android source build prerequisites](https://github.com/SurfacePHP/surface/blob/9c2695659ae323d52fa704114f91596a7b000a27/platform/android/README.md)
-in that checkout. Use JDK 17 or 21 and Gradle 8.14.5 on PATH (or set `GRADLE`
+On Linux x64 install Android SDK 36, JDK 17 or 21 and Gradle 8.14.5 on PATH (or set `GRADLE`
 to the executable). The first build downloads Google Mobile Ads from Google Maven.
 From your app directory, build a demo using Google's test app ID:
 
 ```bash
 export SURFACE_ANDROID_APP_ID=dev.example.ads SURFACE_ANDROID_LABEL=Ads
 export SURFACE_ADMOB_APP_ID=ca-app-pub-3940256099942544~3347511713
-SURFACE_ANDROID_FORCE_SOURCE=1 surface build . ../ads.apk --platform android
+surface check . --platform android
+surface build . ../ads.apk --platform android
 ```
 
 ## iOS
 
-On an Apple silicon Mac with Xcode, prepare the [iOS toolchain and embedded PHP](https://github.com/SurfacePHP/surface/tree/9c2695659ae323d52fa704114f91596a7b000a27/platform/apple)
-for `aarch64-apple-ios-sim`. From your app directory:
+On an Apple silicon Mac with Xcode, PHP 8.4+, Composer and Rust, run
+`rustup target add aarch64-apple-ios-sim`. From your app directory:
 
 ```bash
 export SURFACE_ADMOB_APP_ID=ca-app-pub-3940256099942544~1458002511
 export SURFACE_APPLE_APP_ID=dev.example.ads
-bash "$SURFACE_SOURCE_ROOT/platform/apple/build-app.sh" aarch64-apple-ios-sim "$PWD"
+surface check . --platform ios
+surface build . --platform ios
 ```
 
 The builder downloads and verifies the Google Mobile Ads and User Messaging
