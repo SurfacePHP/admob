@@ -1,4 +1,14 @@
-# SurfacePHP AdMob
+<p align="center">
+  <a href="https://github.com/SurfacePHP/surface"><img src="docs/banner.svg" alt="SurfacePHP AdMob" width="100%"></a>
+</p>
+
+<p align="center"><strong>Google Mobile Ads for SurfacePHP on Android and iOS</strong></p>
+
+<p align="center">
+  <a href="https://packagist.org/packages/surfacephp/admob"><img alt="Packagist downloads" src="https://img.shields.io/packagist/dt/surfacephp/admob?style=flat-square&amp;logo=packagist"></a>
+</p>
+
+<p align="center"><a href="LICENSE">MIT</a> · <a href="https://opencollective.com/surfacephp">Sponsor SurfacePHP</a></p>
 
 Native Google Mobile Ads for SurfacePHP on Android and iOS. Supports banner,
 interstitial and rewarded ads. All three formats were tested on an Android
