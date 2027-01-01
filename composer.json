@@ -10,9 +10,13 @@
     "autoload": {
         "psr-4": { "Surface\\AdMob\\": "src/" }
     },
+    "scripts": {
+        "test": "php tests/api.php"
+    },
     "extra": {
         "surfacephp": {
             "plugin": "admob",
+            "desktopPlatforms": [],
             "android": {
                 "class": "dev.surfacephp.plugins.admob.AdMob",
                 "sources": "android",

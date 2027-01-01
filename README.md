@@ -11,8 +11,7 @@
 <p align="center"><a href="LICENSE">MIT</a> · <a href="https://opencollective.com/surfacephp">Sponsor SurfacePHP</a></p>
 
 Native Google Mobile Ads for SurfacePHP on Android and iOS. Supports banner,
-interstitial and rewarded ads. All three formats were tested on an Android
-emulator and in the iOS simulator using Google's demo ad units.
+interstitial and rewarded ads in a custom application.
 
 ## Installation
 
@@ -21,6 +20,10 @@ Run in your SurfacePHP project:
 ```bash
 composer require surfacephp/admob
 ```
+
+With the local 1.0 candidate SDK run `surface plugin add admob` in a new app.
+The PHP package installs offline. Gradle and Xcode need the pinned Google
+dependencies in their caches or access to the corresponding repositories.
 
 The plugin declares its Maven dependencies, static XCFrameworks and app
 settings in `composer.json`. The mobile builder reads them automatically.
@@ -85,3 +88,28 @@ AdMob::rewarded()->then(static function (array $result) {
 Omitting the unit ID always requests a Google demo ad. For production,
 replace the build-time app ID (`~`) and pass each platform's own ad unit ID
 (`/`) to `banner`, `interstitial` or `rewarded`.
+
+## Errors and migration from 0.x
+
+Keep the same PHP calls. Rebuild the native app after updating the package.
+An invalid unit ID throws `InvalidArgumentException`. Handle asynchronous errors
+with the second `then()` callback. The app ID and the ad unit ID are distinct.
+Initialization and ad loads time out after 45 seconds; a fullscreen presentation
+without a dismissal callback times out after another 225 seconds. These errors
+allow a new request and never grant a reward. Only one fullscreen operation can
+be pending. Android and iOS remove the banner and cancel unfinished ad loads
+when the app enters the background. A displayed fullscreen ad still reports
+its own dismissal. There is no desktop backend.
+
+The first reward callback must have a nonblank type and a positive, finite
+amount. Malformed rewards reject on dismissal. Duplicates, callbacks after
+termination, and late responses to an earlier load cannot grant a reward.
+The SDK tests `tests/admob-callbacks.php` and `tests/apple-callbacks.php
+--package admob` exercise both native adapters with inert providers and a
+manual clock. They do not contact the ad network.
+
+For a manual check use the test app IDs above, omit all unit IDs, and wait for
+`initialize()` to complete before loading an ad. Verify the test banner appears
+and disappears with `hideBanner()`, close the test interstitial, and compare
+early dismissal and completion of the opt-in rewarded test. Never click ads as
+part of a test. Repeat with the network disabled and check the error callback.
